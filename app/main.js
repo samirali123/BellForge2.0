@@ -26,7 +26,13 @@ const { JobQueue } = require(resourcePath("engine", "job-queue"));
 const { listAccounts, createAccount, displayName } = require(resourcePath("engine", "accounts"));
 const { appendActivity, readActivity, toCsv } = require(resourcePath("engine", "activity-log"));
 const { validateBlock, validateSchedule, expandBlocks } = require(resourcePath("engine", "schedule-expand"));
-const { normalizeBlock, saveCustomSchedule, deleteCustomSchedule } = require(
+const {
+  normalizeBlock,
+  saveCustomSchedule,
+  deleteCustomSchedule,
+  currentSchoolId,
+  migrateRenamedSchools,
+} = require(
   resourcePath("engine", "custom-schedules")
 );
 const { parseScheduleCsv } = require(resourcePath("engine", "schedule-csv"));
@@ -118,7 +124,10 @@ function writeSettings(settings) {
 ipcMain.handle("get-theme", () => nativeTheme.themeSource);
 
 // The school last logged in to, so its login opens straight away next time.
-ipcMain.handle("get-last-school", () => readSettings().lastSchool || null);
+ipcMain.handle("get-last-school", () => {
+  const { lastSchool } = readSettings();
+  return lastSchool ? currentSchoolId(lastSchool) : null;
+});
 
 // --- who's using BellForge, and the activity log ------------------------------
 // Accounts (engine/accounts.js) and the activity log (engine/activity-log.js)
@@ -222,6 +231,7 @@ ipcMain.handle("set-theme", (event, { theme }) => {
 });
 
 app.whenReady().then(() => {
+  migrateRenamedSchools();
   const { theme } = readSettings();
   if (THEMES.includes(theme)) nativeTheme.themeSource = theme;
   createWindow();

@@ -193,7 +193,7 @@ BellForge2.0/
 │   ├── custom-schedules.js    schedules added in BellForge (per user)
 │   └── schedule-csv.js        CSV import for the builder
 ├── schools/
-│   └── odea/
+│   └── school1/
 │       ├── school.json        { id, name, platform, accent, accentDark }
 │       ├── schedules.json     bell times for every schedule type, plus menu order
 │       ├── schedules.notes.md where those bell times came from
@@ -207,7 +207,7 @@ BellForge2.0/
 
 ## Adding a new school
 
-1. Copy `schools/odea/` to `schools/<new-school-id>/` and set `id` (the
+1. Copy `schools/school1/` to `schools/<new-school-id>/` and set `id` (the
    folder name) and `name` in `school.json`. Set `accent` to the school's
    color (a hex value like `"#7a1f2b"`); BellForge's buttons, links and
    highlights take it on once the school is chosen. `accentDark` is
@@ -241,8 +241,8 @@ A school on a different bell platform needs its own
    Build installers → Run workflow**, pick the branch, and type the version
    (`v2.0.1`). That makes the same draft release from that branch, and
    GitHub creates the tag when you publish it. Either way, the version must
-   match `app/package.json` or the run stops. The repo is private, so send
-   clients the installers directly.
+   match `app/package.json` or the run stops. Send clients the installers from the
+   published release.
 
 Installers are unsigned. On Windows, SmartScreen asks once ("More info",
 then "Run anyway"). On Mac, the first open needs System Settings > Privacy

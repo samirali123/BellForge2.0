@@ -3,7 +3,7 @@
 // Discovers and loads schools from ../schools/<id>/. A school is a plain
 // folder — school.json (id, display name, which platform engine it uses),
 // plus schedules.json / colors.js / picker-colors.js / config.js in the same
-// shape as schools/odea. No database, no server — adding a school means
+// shape as schools/school1. No database, no server — adding a school means
 // adding a folder.
 
 const fs = require("fs");

@@ -53,7 +53,7 @@ in both themes, before and after):
 **Color**
 
 1. **Decided: the accent color comes from the school.** Maroon is used
-   because BellForge is inside O'Dea's calendar, and another school gets
+   because BellForge is inside School 1's calendar, and another school gets
    its own color. Today `#7a1f2b` is written directly into `styles.css`
    about a dozen times (the accent, both gradients, every glow). Instead:
    - Each school sets one color in `school.json` (`"accent": "#7a1f2b"`).
@@ -100,7 +100,7 @@ BellForge opens to the calendar. Everything else is reached from it.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ [bell] BellForge · O'Dea   ‹ November 2026 ›  Today   [+ Add bells ▾] (◔ 2) (SA) │
+│ [bell] BellForge · School 1  ‹ November 2026 ›  Today   [+ Add bells ▾] (◔ 2) (SA) │
 ├──────────────────────────────────────────────┬───────────────────────┤
 │  Sun  Mon  Tue  Wed  Thu  Fri  Sat           │ Tuesday, November 24  │
 │  ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐ ┌──┐          │ ▮▮ ▮ ▮▮ ▮  timeline   │
@@ -288,7 +288,7 @@ log.
    Windows credential store and refreshes itself, so people sign in about
    once every few months, not every launch.
 5. **Who's allowed:** each `school.json` lists its Microsoft tenant, so an
-   O'Dea account can only work on O'Dea's calendar. Optionally, IT creates a
+   School 1 account can only work on School 1's calendar. Optionally, IT creates a
    group such as "BellForge editors", and only its members can change
    bells. Adding and removing editors then happens in tools IT already
    uses, and leavers lose access when their account is closed.
