@@ -33,7 +33,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "bellforge-test-"));
 {
   const dir = tmp();
   assert.deepStrictEqual(readActivity(dir), []);
-  const school = { id: "odea", name: "O'Dea High School" };
+  const school = { id: "school1", name: "School 1" };
   const samir = { id: "u1", name: "Samir Ali" };
   const first = appendActivity(dir, { kind: "create", label: "Maroon Day on Sat, Nov 28", dates: ["2026-11-28"], school, user: samir, ok: true, summary: "Created 14 bells on Sat, Nov 28." });
   assert.ok(first.id && first.at && "computer" in first && "osUser" in first, "who/when filled in automatically");

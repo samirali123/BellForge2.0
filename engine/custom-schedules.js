@@ -33,6 +33,29 @@ function userDataDir() {
   return path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "BellForge");
 }
 
+// School ids that have been renamed: old id -> current id. A user who used
+// the old id keeps their added schedules and remembered school after updating.
+const RENAMED_SCHOOLS = { odea: "school1" };
+
+function currentSchoolId(schoolId) {
+  return RENAMED_SCHOOLS[schoolId] || schoolId;
+}
+
+// Moves user data saved under a renamed school's old id to its current id.
+// Runs once at startup; does nothing if there is nothing to move, or if data
+// already exists under the new id.
+function migrateRenamedSchools() {
+  for (const [oldId, newId] of Object.entries(RENAMED_SCHOOLS)) {
+    const from = path.join(userDataDir(), "schools", oldId);
+    const to = path.join(userDataDir(), "schools", newId);
+    try {
+      if (fs.existsSync(from) && !fs.existsSync(to)) fs.renameSync(from, to);
+    } catch {
+      // Leaving the old folder in place loses nothing; the user can still re-add.
+    }
+  }
+}
+
 function customSchedulesPath(schoolId) {
   return path.join(userDataDir(), "schools", schoolId, "custom-schedules.json");
 }
@@ -137,6 +160,8 @@ function normalizeBlock(block) {
 module.exports = {
   KEY_PREFIX,
   userDataDir,
+  currentSchoolId,
+  migrateRenamedSchools,
   customSchedulesPath,
   readCustomFile,
   makeKey,
